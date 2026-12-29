@@ -5,6 +5,7 @@ Handler local de **Nucleus Co-op** para jugar **Lies of P** en pantalla dividida
 > **Aviso de derechos y privacidad:** Este paquete **no incluye** archivos, DLLs ni binarios de *Lop-Coop* (ni ejecutables `.exe` precompilados). Todos los créditos por el mod cooperativo corresponden a su autor original. **No compartas tus archivos `config.json` de `LOPMP`** porque contienen identificadores personales de sesión.
 
 ---
+
 ## Capturas / Screenshots
 
 | Modo ventana + Administrador de tareas / Windowed + Task Manager | Dos instancias en modo ventana / Dual windowed instances |
