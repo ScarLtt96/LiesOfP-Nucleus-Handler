@@ -5,6 +5,19 @@ Handler local de **Nucleus Co-op** para jugar **Lies of P** en pantalla dividida
 > **Aviso de derechos y privacidad:** Este paquete **no incluye** archivos, DLLs ni binarios de *Lop-Coop* (ni ejecutables `.exe` precompilados). Todos los créditos por el mod cooperativo corresponden a su autor original. **No compartas tus archivos `config.json` de `LOPMP`** porque contienen identificadores personales de sesión.
 
 ---
+## Capturas / Screenshots
+
+| Modo ventana + Administrador de tareas / Windowed + Task Manager | Dos instancias en modo ventana / Dual windowed instances |
+| :---: | :---: |
+| ![Modo ventana con Administrador de tareas](assets/windowed-dual-taskmanager.png) | ![Dos instancias en modo ventana](assets/windowed-dual-overview.png) |
+
+| Pantalla dividida sin bordes (1) / Borderless split-screen (1) | Pantalla dividida sin bordes (2) / Borderless split-screen (2) |
+| :---: | :---: |
+| ![Pantalla dividida sin bordes 1](assets/splitscreen-borderless-01.png) | ![Pantalla dividida sin bordes 2](assets/splitscreen-borderless-02.png) |
+
+> *Nota / Note:* En un solo monitor dividido a la mitad sin bordes, la proporción angosta recorta ligeramente parte del HUD, pero ambos personajes y controles responden con normalidad. *(On a single borderless half-split monitor, the narrow aspect ratio slightly crops part of the HUD, though both players and controllers work normally.)*
+
+---
 
 ## Entorno probado
 
