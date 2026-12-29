@@ -1,8 +1,10 @@
 # Lies of P — Nucleus Co-op Handler (para Lop-Coop v2.0.0-beta)
 
+**[English Guide & Quick Start](#english-guide--quick-start)** | **[Guía en Español](#instalación-paso-a-paso)**
+
 Handler local de **Nucleus Co-op** para jugar **Lies of P** en pantalla dividida o doble monitor utilizando el mod **Lop-Coop v2.0.0-beta**.
 
-> **Aviso de derechos y privacidad:** Este paquete **no incluye** archivos, DLLs ni binarios de *Lop-Coop* (ni ejecutables `.exe` precompilados). Todos los créditos por el mod cooperativo corresponden a su autor original. **No compartas tus archivos `config.json` de `LOPMP`** porque contienen identificadores personales de sesión.
+> **Aviso de derechos y privacidad:** Este paquete **no incluye** archivos, DLLs ni binarios de *Lop-Coop* (ni ejecutables `.exe` precompilados). Todos los créditos por el mod cooperativo corresponden a sus autores originales. **No compartas tus archivos `config.json` de `LOPMP`** porque contienen identificadores personales de sesión.
 
 ---
 
@@ -39,14 +41,20 @@ Handler local de **Nucleus Co-op** para jugar **Lies of P** en pantalla dividida
 
 ## Instalación paso a paso
 
-1. **Requisitos previos:** Tener instalados *Lies of P*, **Nucleus Co-op** y **dos instalaciones independientes** de *Lop-Coop v2.0.0-beta* ya configuradas en `legacy-ip` (`127.0.0.1:8080`, P1 con `isHost: true` y P2 con `isHost: false` y `APPDATA` aislado).
-2. **Copiar archivos:** Copiá `Lies of P.js` y la carpeta `Lies of P\` dentro de `C:\NucleusCo-op\handlers\`.
-3. **Configurar rutas:** Duplicá `handlers\Lies of P\lop_paths.example.ini` como `lop_paths.ini` y completá `P1_ModDir` y `P2_ModDir` (y opcionalmente `P1_AppData`, `P2_AppData` y las rutas de `SaveGames`).
-4. **Compilar ayudantes:** Abrí PowerShell dentro de `C:\NucleusCo-op\handlers\Lies of P\` y ejecutá `.\compilar_ayudantes.ps1`. Se generan `LopCoopLauncher.exe` y `LopFocusPulse.exe` sin consola.
-5. **Agregar y lanzar:**
+1. **Requisitos previos:** Tener instalados *Lies of P*, **Nucleus Co-op** y **dos instalaciones independientes** de *Lop-Coop v2.0.0-beta* ya configuradas en `legacy-ip` (`127.0.0.1:8080`) dentro de cada `LOPMP\config.json` (P1 con `isHost: true`, y P2 con `isHost: false` y `APPDATA` aislado).
+2. **Descargar el paquete:** Bajá `LiesOfP-Nucleus-Handler-Public.zip` desde la sección **Releases → `v1.0.0`** (a la derecha de este repositorio; no hace falta usar *Code → Download ZIP*).
+3. **Copiar archivos:** Copiá `Lies of P.js` y la carpeta `Lies of P\` dentro de `C:\NucleusCo-op\handlers\`.
+4. **Configurar rutas:** Duplicá `handlers\Lies of P\lop_paths.example.ini` como `lop_paths.ini` y completá `P1_ModDir` y `P2_ModDir` (y opcionalmente `P1_AppData`, `P2_AppData` y las rutas de `SaveGames`).
+5. **Compilar ayudantes:** Abrí PowerShell dentro de `C:\NucleusCo-op\handlers\Lies of P\` y ejecutá:
+   ```powershell
+   .\compilar_ayudantes.ps1
+   ```
+   Se generan `LopCoopLauncher.exe` y `LopFocusPulse.exe` sin consola. *(Si Windows bloquea la ejecución de scripts en PowerShell, ejecutá `powershell -ExecutionPolicy Bypass -File .\compilar_ayudantes.ps1`. Si tu antivirus marca los `.exe` recién compilados, suele ser un falso positivo por la inyección local de `LOPCoop.dll`.)*
+6. **Agregar y lanzar:**
    - **Cerrá Steam por completo** antes de iniciar (clic derecho en el ícono junto al reloj → *Salir de Steam*). Aunque desactives Steam Input por juego, con Goldberg en segundo plano Steam puede aplicar el perfil de escritorio o interferir con el foco.
    - Si mezclás un mando nativo con uno emulado en `XOutput`, activá en `XOutput` **únicamente** el mando emulado para no duplicar slots XInput.
    - Abrí `NucleusCoop.exe` como administrador → `Search Games` → seleccioná `LiesofP\Binaries\Win64\LOP-Win64-Shipping.exe`, asigná ambos mandos manualmente y pulsá **PLAY**. *(Opcional: podés poner una portada JPEG propia en `C:\NucleusCo-op\gui\covers\LIESOFP.jpeg`.)*
+   - Para pantalla dividida en **un solo monitor**: antes de arrastrar el mando 2, dejá ambos mandos arriba, hacé clic en el cuadradito de la esquina del monitor vacío para cambiar al diseño dividido vertical u horizontal y recién ahí soltá un mando en cada mitad.
 
 ## Orden recomendado al entrar y salir
 
@@ -75,17 +83,40 @@ Handler local de **Nucleus Co-op** para jugar **Lies of P** en pantalla dividida
 ## Pendiente para futuras versiones
 
 - **v1.1.0 (planificado):** Soporte opcional para **1 teclado/mouse + 1 mando** (la versión actual `v1.0.0` está validada únicamente para 2 mandos XInput).
+- **Soporte:** Si encontrás algún error o bug, abrí un **Issue** en este repositorio.
 
 ---
 
-## English Summary
+## English Guide & Quick Start
 
-Open-source **Nucleus Co-op** handler for a legitimate Steam copy of *Lies of P* (`1.14.0.0`) using **Lop-Coop v2.0.0-beta** (*mod files NOT included; full credit to the original Lop-Coop author*).
+Unofficial open-source **Nucleus Co-op** handler for a legitimate Steam copy of **Lies of P (`1.14.0.0`)** using **Lop-Coop `v2.0.0-beta`** (dual monitors or single-monitor borderless split-screen).
 
-- **Tested on (reference rig):** Ryzen 7 9700X, RX 7800 XT, 48 GB DDR5 (6000 MT/s), NVMe SSD, Windows 11, dual monitors (`1920x1080` at `125%` + `1440x900` at `100%`), PS3 Bluetooth + PS2 via `XOutput`. Currently supports **2 XInput controllers** (1 KB/M + 1 controller planned for `v1.1.0`).
+> **Rights & Privacy:** Mod files (`LOPCoop.dll`, `LOPCoopServer.exe`) and precompiled `.exe` helpers are **NOT included**. Download *Lop-Coop* strictly from its official channels. Full credit for the co-op mod goes to its original developers. **Never share your `LOPMP/config.json` files**, as they contain personal session identifiers.
 
-- No PowerShell windows or precompiled `.exe` files are shipped: `compilar_ayudantes.ps1` builds both console-free (`winexe`) C# helpers (`LopCoopLauncher.cs` and `LopFocusPulse.cs`) using built-in `csc.exe`.
-- All local paths are configured through `handlers/Lies of P/lop_paths.ini` (copied from `lop_paths.example.ini`).
-- Uses **XInputPlus** (`Game.Hook.XInputEnabled = true`, `Game.Hook.CustomDllEnabled = false`, `Game.XInputPlusDll = ["xinput1_3.dll", "xinput1_4.dll", "xinput9_1_0.dll"]`, `Game.ProtoInput.XinputHook = false`) to isolate each controller per instance via `LiesofP\Binaries\Win64\`.
-- Pairs `FocusLoop_WM_ACTIVATE = false` (`WindowActivateFilter = true`, `FocusLoop_WM_ACTIVATEAPP = true`) with a single-pulse `WM_ACTIVATE` watcher (keeps D-pads working), `Game.NotTopMost = true` (clean `Alt + Tab`), `SetWindowPosHook = true` (proper 16:10 fill), `125%` DPI compatibility in gameplay, timings `3 / 18 / 20`, UDP `8080` host readiness check, and `Scroll Lock (0x91)` as `LockInputToggleKey`.
-- Tips & known quirks: close Steam completely before launching (even with per-game Steam Input disabled); wait ~10 s after `Handler profile saved` / `Setup finished`; `Play Coop` needs an initial mouse click per instance; the `F1` overlay shows on both screens at launch; and an `FMallocBinned2` crash dialog can appear on exit (harmless after saving, may trigger a "did not close properly" notice next launch).
+### Step-by-step installation
+
+1. **Prerequisites:** Install *Lies of P* (Steam `1.14.0.0`), **Nucleus Co-op `2.4.2`**, and **two separate `Lop-Coop v2.0.0-beta` setups** configured for `legacy-ip` (`127.0.0.1`, UDP `8080` / TCP `8082`) in each `LOPMP/config.json` — **P1** with `isHost: true`, **P2** with `isHost: false` and isolated `APPDATA`.
+2. **Download the handler:** Grab `LiesOfP-Nucleus-Handler-Public.zip` from **Releases → `v1.0.0`** on the right sidebar (avoid using *Code → Download ZIP*).
+3. **Copy files:** Place `Lies of P.js` and the `Lies of P\` folder inside `C:\NucleusCo-op\handlers\`.
+4. **Configure local paths:** Duplicate `handlers\Lies of P\lop_paths.example.ini` as `lop_paths.ini`, then fill in `P1_ModDir` and `P2_ModDir` (plus optional `P1_AppData`, `P2_AppData`, and `SaveGames` paths).
+5. **Compile the console-free helpers:** Open PowerShell inside `C:\NucleusCo-op\handlers\Lies of P\` and run:
+   ```powershell
+   .\compilar_ayudantes.ps1
+   ```
+   This builds console-free `winexe` binaries `LopCoopLauncher.exe` and `LopFocusPulse.exe` using Windows' built-in .NET Framework 4.x `csc.exe`. *(If Windows blocks scripts, run `powershell -ExecutionPolicy Bypass -File .\compilar_ayudantes.ps1` instead. If your antivirus flags the freshly compiled `.exe` files, it is typically a false positive caused by local `LOPCoop.dll` injection.)*
+6. **Add and launch:**
+   - **Close Steam completely** first (system tray icon → Exit Steam). Even with per-game Steam Input disabled, Steam in the background can apply desktop layouts or interfere with focus.
+   - If mixing a native XInput controller with an emulated one in **XOutput**, enable **only** the emulated controller in XOutput to avoid duplicate slots.
+   - Open `NucleusCoop.exe` **as Administrator** → **Search Games** → pick `LiesofP\Binaries\Win64\LOP-Win64-Shipping.exe`, assign both controllers manually, and click **PLAY**. *(Optional: put a custom JPEG cover at `C:\NucleusCo-op\gui\covers\LIESOFP.jpeg`.)*
+   - For **single-monitor split-screen**, leave both controllers at the top first, click the small corner square on the target monitor to switch to a vertical or horizontal split layout, then drop P1 and P2 into each half and click **PLAY**.
+   - Wait **~10 s** after `Handler profile saved` / `Setup finished`. Click **Play Coop** in **P1** (host) first, wait for connected status, then click **Play Coop** in **P2**. Press `F1` on each screen to hide the mod overlay.
+   - **Exit order:** Close **P2** first, then **P1**, then Nucleus Co-op (`LopFocusPulse.exe` and `LOPCoopServer.exe` terminate automatically).
+
+### Tested environment & technical summary
+
+- **Reference rig (not minimum specs):** AMD Ryzen 7 9700X, AMD Radeon RX 7800 XT, 48 GB DDR5 (6000 MT/s CL30), NVMe SSD (`Corsair MP600 Pro LPX 1 TB`), Windows 11, dual monitors (`1920x1080` at `125%` + `1440x900` at `100%`).
+- **Controllers:** Validated with **2 XInput controllers** (native PS3 Bluetooth + PS2 via `XOutput`). `1 KB/M + 1 controller` is planned for a future `v1.1.0`.
+- **Controller isolation (`XInputPlus`):** `Game.Hook.XInputEnabled = true`, `Game.Hook.CustomDllEnabled = false`, `Game.XInputPlusDll = ["xinput1_3.dll", "xinput1_4.dll", "xinput9_1_0.dll"]`, `Game.ProtoInput.XinputHook = false`.
+- **Focus & window hooks:** `FocusLoop_WM_ACTIVATE = false` (`WindowActivateFilter = true`, `FocusLoop_WM_ACTIVATEAPP = true`) paired with `LopFocusPulse.exe` (single `WM_ACTIVATE` pulse on focus change so D-pads keep working), `Game.NotTopMost = true` (clean Alt+Tab), `Game.ProtoInput.SetWindowPosHook = true` (proper `16:10` fill), `Game.LockInputToggleKey = 0x91` (Scroll Lock), and timings `PauseBetweenContextAndLaunch = 3`, `PauseBetweenProcessGrab = 18` (`20–24` on slower drives), `PauseBetweenStarts = 20`.
+- **Known quirks:** `Play Coop` requires one initial mouse click per instance; a harmless `LowLevelFatalError` / `FMallocBinned2` (`canary == 0x64 != 0xe3`) dialog can appear on exit after saving (may trigger a "did not close properly" notice next launch); avoid spamming `Ctrl + H` (`Game windows unfocused`); single-monitor borderless half-split slightly crops part of the HUD due to the narrow aspect ratio.
+- **Support:** Please open a **GitHub Issue** for bug reports.
